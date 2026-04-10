@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>WEATHER-CAST</title>
+  </head>
+  <body>
+    <div class="app">
+      <div class="brand">
+        <h1>&#9925;Weather Cast</h1>
+        <p>Free live weather details</p>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Enter city..."
+          value=""
+        />
+         <button onclick="fetchWeather()">Search</button>
+      </div>
+
+      <div class="error" id="error-msg"></div>
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        Fetching weather...
+      </div>
+      <div id="weather-output" style="display: none">
+        <div class="card">
+          <div class="main-row">
+            <div>
+              <div class="city-name" id="city-name"></div>
+              <div class="country" id="city-country"></div>
+            </div>
+            <div class="weather-icon" id="weather-icon"></div>
+          </div>
+
+          <div class="temp-row">
+            <span class="temp" id="temperature"></span>
+            <span class="temp-unit">&deg;C</span>
+          </div>
+          <div class="weather-desc" id="weather-desc"></div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-label">Feels like</div>
+              <div class="stat-val" id="feels-like"></div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Humidity</div>
+              <div class="stat-val" id="humidity"></div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Wind</div>
+              <div class="stat-val" id="wind-speed"></div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">UV Index</div>
+              <div class="stat-val" id="uv-index"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">7-Day Forecast</div>
+          <div class="forecast" id="forecast-row"></div>
+        </div>
+      </div>
+
+      <div class="footer">
+        Data from
+        <a href="https://open-meteo.com" target="_blank">Open-Meteo</a>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
